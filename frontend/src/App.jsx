@@ -16,20 +16,22 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { experience, profile, projects, skills, certificates} from "./data";
+import { experience, profile, projects, skills, certificates } from "./data";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 function App() {
-    if (window.location.pathname === "/privacy-policy") {
+  if (window.location.pathname === "/privacy-policy") {
     return <PrivacyPolicy />;
   }
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
 
   return (
     <div className="app">
       <Navbar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
+
       <main>
         <Hero onAsk={() => setChatOpen(true)} />
         <About />
@@ -39,36 +41,62 @@ function App() {
         <Certificates />
         <Contact />
       </main>
+
       <Footer />
+
       <AIWidget open={chatOpen} setOpen={setChatOpen} />
     </div>
   );
 }
 
-
-
 function Navbar({ mobileOpen, setMobileOpen }) {
-  const links = ["about", "skills", "projects", "experience","certificates","contact"];
+  const links = [
+    "about",
+    "skills",
+    "projects",
+    "experience",
+    "certificates",
+    "contact",
+  ];
 
   return (
     <header className="navbar">
-      <a className="brand" href="#top" onClick={() => setMobileOpen(false)}>
+      <a
+        className="brand"
+        href="#top"
+        onClick={() => setMobileOpen(false)}
+      >
         <span className="brand-mark">R</span>
-        <span>Rishi Priyesh<span className="brand-dot">.</span></span>
+        <span>
+          Rishi Priyesh<span className="brand-dot">.</span>
+        </span>
       </a>
 
       <nav className={mobileOpen ? "nav-links mobile-active" : "nav-links"}>
         {links.map((item) => (
-          <a key={item} href={`#${item}`} onClick={() => setMobileOpen(false)}>
-            {item.charAt(0).toUpperCase()+item.slice(1)}
+          <a
+            key={item}
+            href={`#${item}`}
+            onClick={() => setMobileOpen(false)}
+          >
+            {item.charAt(0).toUpperCase() + item.slice(1)}
           </a>
         ))}
-        <a className="nav-cta" href="#contact" onClick={() => setMobileOpen(false)}>
+
+        <a
+          className="nav-cta"
+          href="#contact"
+          onClick={() => setMobileOpen(false)}
+        >
           Let's Talk <ArrowRight size={15} />
         </a>
       </nav>
 
-      <button className="menu-btn" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
+      <button
+        className="menu-btn"
+        onClick={() => setMobileOpen(!mobileOpen)}
+        aria-label="Menu"
+      >
         {mobileOpen ? <X /> : <Menu />}
       </button>
     </header>
@@ -77,28 +105,26 @@ function Navbar({ mobileOpen, setMobileOpen }) {
 
 function Hero({ onAsk }) {
   const roles = [
-  "AI/ML Engineer",
-  "Machine Learning Engineer",
-  "Generative AI Engineer",
-  "Python Developer",
-  "AI Engineer",
-];
+    "AI/ML Engineer",
+    "Machine Learning Engineer",
+    "Generative AI Engineer",
+    "Python Developer",
+    "AI Engineer",
+  ];
 
-const [roleIndex, setRoleIndex] = useState(0);
+  const [roleIndex, setRoleIndex] = useState(0);
 
-useEffect(() => {
-  const interval = setInterval(() => {
-    setRoleIndex((prev) => (prev + 1) % roles.length);
-  }, 1200);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 1200);
 
-  return () => clearInterval(interval);
-}, []);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section className="hero" id="top">
-
       <div className="hero-copy">
-
         <div className="status-pill">
           <span className="pulse"></span>
           Available for opportunities
@@ -114,83 +140,79 @@ useEffect(() => {
 
         <h2 className="role-role">{roles[roleIndex]}</h2>
 
-          <p className="hero-text">
-            I build intelligent applications using Python,
-            machine learning, LLMs, RAG, FastAPI and modern
-            AI infrastructure.
-          </p>
+        <p className="hero-text">
+          I build intelligent applications using Python,
+          machine learning, LLMs, RAG, FastAPI and modern
+          AI infrastructure.
+        </p>
 
-          <div className="hero-skills">
-            <span>Python</span>
-            <span>Machine Learning</span>
-            <span>Neural Networks</span>
-            <span>LangChain</span>
-            <span>LangGraph</span>
-            <span>RAG</span>
-            <span>FastAPI</span>
-            <span>Docker</span>
-            <span>SQL</span>
-          </div>
-
-          <div className="hero-actions">
-            <a href="#projects" className="primary-btn">
-              View Projects
-              <ArrowRight size={17} />
-            </a>
-
-            <button className="secondary-btn" onClick={onAsk}>
-              <Bot size={17} />
-              Ask Rishi AI
-            </button>
-          </div>
-
-          <div className="socials">
-            <a
-              href="https://github.com/rishipriyesh5603-oss"
-              target="_blank"
-              rel="noreferrer"
-              className="social-btn"
-            >
-              GitHub ↗
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/rishi-priyesh-b37183320"
-              target="_blank"
-              rel="noreferrer"
-              className="social-btn"
-            >
-              LinkedIn ↗
-            </a>
-
-            <a
-              href="mailto:rishipriyesh5603@gmail.com"
-              className="social-btn"
-            >
-              Email ✉
-            </a>
-          </div>
-
+        <div className="hero-skills">
+          <span>Python</span>
+          <span>Machine Learning</span>
+          <span>Neural Networks</span>
+          <span>LangChain</span>
+          <span>LangGraph</span>
+          <span>RAG</span>
+          <span>FastAPI</span>
+          <span>Docker</span>
+          <span>SQL</span>
         </div>
 
+        <div className="hero-actions">
+          <a href="#projects" className="primary-btn">
+            View Projects
+            <ArrowRight size={17} />
+          </a>
 
-          <div className="hero-photo-wrap">
+          <button className="secondary-btn" onClick={onAsk}>
+            <Bot size={17} />
+            Ask Rishi AI
+          </button>
+        </div>
 
-            <img
-              src="/profile.png"
-              alt="Gattu Rishi Priyesh"
-            />
+        <div className="socials">
+          <a
+            href="https://github.com/rishipriyesh5603-oss"
+            target="_blank"
+            rel="noreferrer"
+            className="social-btn"
+          >
+            GitHub ↗
+          </a>
 
-            <div className="tech-roles">
-              <span className="tech-role-main">AI Engineer/Machine Learning Engineer.</span>
-            </div>
+          <a
+            href="https://www.linkedin.com/in/rishi-priyesh-b37183320"
+            target="_blank"
+            rel="noreferrer"
+            className="social-btn"
+          >
+            LinkedIn ↗
+          </a>
 
-          </div>
+          <a
+            href="mailto:rishipriyesh5603@gmail.com"
+            className="social-btn"
+          >
+            Email ✉
+          </a>
+        </div>
+      </div>
 
-        </section>
+      <div className="hero-photo-wrap">
+        <img
+          src="/profile.png"
+          alt="Gattu Rishi Priyesh"
+        />
+
+        <div className="tech-roles">
+          <span className="tech-role-main">
+            AI Engineer/Machine Learning Engineer.
+          </span>
+        </div>
+      </div>
+    </section>
   );
 }
-
 
 function SectionTitle({ eyebrow, title, text }) {
   return (
@@ -205,8 +227,6 @@ function SectionTitle({ eyebrow, title, text }) {
 function About() {
   return (
     <section className="about-section" id="about">
-
-      {/* Section heading */}
       <div className="about-header">
         <span className="about-eyebrow">01 / ABOUT</span>
 
@@ -221,13 +241,8 @@ function About() {
         </p>
       </div>
 
-
-      {/* About content */}
       <div className="about-content">
-
-        {/* Main introduction */}
         <div className="about-main">
-
           <div className="about-icon">
             ✦
           </div>
@@ -247,13 +262,9 @@ function About() {
             from data processing and machine learning models to
             production-ready LLM and RAG applications.
           </p>
-
         </div>
 
-
-        {/* Stats */}
         <div className="about-stats">
-
           <div className="about-stat">
             <strong>04+</strong>
             <span>AI/ML Projects</span>
@@ -268,13 +279,9 @@ function About() {
             <strong>01</strong>
             <span>AI/ML Internship</span>
           </div>
-
         </div>
 
-
-        {/* Focus */}
         <div className="about-focus">
-
           <span className="focus-label">
             PRIMARY FOCUS
           </span>
@@ -291,11 +298,8 @@ function About() {
             <span>AI Applications</span>
             <span>AI Agents</span>
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }
@@ -310,22 +314,38 @@ function Skills() {
     {
       title: "Database",
       icon: "⚙",
-      skills: ["MySQL", "Postgres SQL", "Vertor DB"],
+      skills: ["MySQL", "PostgreSQL", "Vector Databases"],
     },
     {
       title: "AI",
       icon: "⚙",
-      skills: ["Machine Learning", "Deep Learning", "Generative AI", "RAG", "LLM", "Prompt Engineering"],
+      skills: [
+        "Machine Learning",
+        "Deep Learning",
+        "Generative AI",
+        "RAG",
+        "LLM",
+        "Prompt Engineering",
+        "AI Agents",
+        "Agentic AI",
+      ],
     },
     {
       title: "Libraries",
       icon: "⚙",
-      skills: ["Matplotlib", "Seaborn","Scikit-Learn","PyTorch", "LangChain", "LangGraph"],
+      skills: [
+        "Matplotlib",
+        "Seaborn",
+        "Scikit-Learn",
+        "PyTorch",
+        "LangChain",
+        "LangGraph",
+      ],
     },
     {
       title: "Backend",
       icon: "⚙",
-      skills: ["FastAPI", "PostgreSQL"],
+      skills: ["FastAPI", "PostgreSQL", "REST APIs"],
     },
     {
       title: "Vector DB",
@@ -333,21 +353,34 @@ function Skills() {
       skills: ["FAISS", "ChromaDB"],
     },
     {
-      title: "Deployment and API's",
+      title: "Deployment and APIs",
       icon: "⚙",
-      skills: ["FastAPI", "RestAPI Design", "Streamlit Cloud", "Docker", "GCP", "Vercel", "Render"],
+      skills: [
+        "FastAPI",
+        "REST API Design",
+        "Streamlit Cloud",
+        "Docker",
+        "GCP",
+        "AWS",
+        "Vercel",
+        "Render",
+      ],
     },
     {
       title: "Tools",
       icon: "⚙",
-      skills: ["Hugging Face","Git & GitHub", "Visual Studio Code", "Jupyter Notebook"],
+      skills: [
+        "Hugging Face",
+        "Git & GitHub",
+        "Visual Studio Code",
+        "Jupyter Notebook",
+      ],
     },
   ];
 
   return (
     <section className="skills-section" id="skills">
       <div className="skills-container">
-
         <div className="skills-heading">
           <p className="skills-eyebrow">02 / SKILLS</p>
 
@@ -382,52 +415,76 @@ function Skills() {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
 }
-
 function Projects() {
   const projects = [
     {
       number: "01",
+      category: "Agentic AI / Multimodal AI",
+      title: "Instagram AI Agent",
+      description:
+        "An AI-powered Instagram assistant that handles incoming conversations, understands text and media, analyzes Reels, and generates context-aware replies. It combines multimodal AI, audio transcription, and conversation memory.",
+      tech: [
+        "Python",
+        "FastAPI",
+        "Instagram Graph API",
+        "Groq",
+        "Google Gemini",
+        "Whisper",
+        "ChromaDB",
+        "Sentence Transformers",
+      ],
+      github: "https://github.com/rishipriyesh5603-oss/Instagram-AI-Agent",
+      demo: "https://ig.me/m/rishiagenttest",
+      demoLabel: "Send DM on Instagram",
+    },
+
+    {
+      number: "02",
       category: "Generative AI / RAG",
       title: "AI Knowledge Assistant",
       description:
-        "A document-question answering platform using PDF processing, embeddings, vector retrieval and LLM-based responses.",
+        "A document-question answering platform using PDF processing, embeddings, vector retrieval and LLM-based, context-grounded responses.",
       tech: [
+        "Python",
         "FastAPI",
-        "Ollama",
-        "LLAMA 3.3 7B",
+        "LangChain",
         "ChromaDB",
+        "FAISS",
         "Streamlit",
-        "Render",
         "Docker",
       ],
-      github: "https://github.com/rishipriyesh5603-oss/AI_Knowledge_Assistant",
-      demo: "https://ai-knowledge-assistant-5603.streamlit.app/",
+      github:
+        "https://github.com/rishipriyesh5603-oss/AI_Knowledge_Assistant",
+      demo:
+        "https://ai-knowledge-assistant-5603.streamlit.app/",
     },
+
     {
-      number: "02",
+      number: "03",
       category: "Generative AI / Full Stack",
       title: "AI Voice Assistant-Portfolio",
       description:
-        "An interactive AI portfolio with an AI assistant that answers recruiter questions using grounded portfolio context.",
+        "An interactive AI portfolio with an assistant that answers recruiter questions using grounded portfolio context.",
       tech: [
         "React",
         "Vite",
         "FastAPI",
         "Groq",
-        "Render",
         "Llama",
+        "Render",
         "Vercel",
       ],
-      github: "https://github.com/rishipriyesh5603-oss/Rishi-AI-Voice-Portfolio",
+      github:
+        "https://github.com/rishipriyesh5603-oss/Rishi-AI-Voice-Portfolio",
       demo: "#",
     },
-        {
-      number: "03",
+
+    {
+      number: "04",
       category: "Deep Learning / Computer Vision",
       title: "Plant Disease Detection",
       description:
@@ -440,11 +497,14 @@ function Projects() {
         "CNN",
         "Streamlit",
       ],
-      github: "https://github.com/rishipriyesh5603-oss/plantguard-ai",
-      demo: "https://plantguard-ai-3112.streamlit.app/",
+      github:
+        "https://github.com/rishipriyesh5603-oss/plantguard-ai",
+      demo:
+        "https://plantguard-ai-3112.streamlit.app/",
     },
+
     {
-      number: "04",
+      number: "05",
       category: "Machine Learning",
       title: "Wine Quality Prediction",
       description:
@@ -455,23 +515,10 @@ function Projects() {
         "Scikit-learn",
         "Streamlit",
       ],
-      github: "https://github.com/rishipriyesh5603-oss/Wine-Quality",
-      demo: "https://wine-quality.streamlit.app/",
-    },
-    {
-      number: "05",
-      category: "Data Analytics",
-      title: "Crime Analysis Dashboard",
-      description:
-        "An analytics project exploring crime patterns, categories and trends through data analysis and visualization.",
-      tech: [
-        "Python",
-        "Pandas",
-        "Matplotlib",
-        "Power BI",
-      ],
-      github: "#",
-      demo: "#",
+      github:
+        "https://github.com/rishipriyesh5603-oss/Wine-Quality",
+      demo:
+        "https://wine-quality.streamlit.app/",
     },
   ];
 
@@ -479,7 +526,6 @@ function Projects() {
     <section className="projects-section" id="projects">
       <div className="projects-container">
 
-        {/* HEADING */}
         <div className="projects-heading">
           <p className="projects-eyebrow">03 / PROJECTS</p>
 
@@ -491,16 +537,16 @@ function Projects() {
           </p>
         </div>
 
-        {/* PROJECT GRID */}
         <div className="projects-grid">
           {projects.map((project, index) => (
             <article
-              className={`project-card ${project.number === "02" ? "featured-project" : ""}`}
+              className={`project-card ${
+                project.number === "01" ? "featured-project" : ""
+              }`}
               key={project.number}
               style={{ "--delay": `${index * 0.08}s` }}
             >
               <div className="project-card-top">
-
                 <span className="project-number">
                   {project.number}
                 </span>
@@ -508,12 +554,11 @@ function Projects() {
                 <span className="project-category">
                   {project.category}
                 </span>
-
               </div>
 
-              {project.number === "02" && (
+              {project.number === "01" && (
                 <div className="featured-label">
-                  This Project
+                  Latest Project
                 </div>
               )}
 
@@ -535,29 +580,33 @@ function Projects() {
               </div>
 
               <div className="project-actions">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-link"
-                >
-                  GitHub ↗
-                </a>
+                {project.github !== "#" && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="project-link"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
 
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-link project-link-primary"
-                >
-                  View Project ↗
-                </a>
+                {project.demo !== "#" && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link project-link-primary"
+                  >
+                    {project.title === "Instagram AI Agent"
+                      ? "Send DM on Instagram ↗"
+                      : "Live Demo ↗"}
+                  </a>
+                )}
               </div>
-
             </article>
           ))}
         </div>
-
       </div>
     </section>
   );
@@ -568,7 +617,9 @@ function Experience() {
     <section id="experience" className="experience section">
       <div className="section-title reveal">
         <p className="eyebrow">04 / EXPERIENCE</p>
+
         <h2>Where I've learned by building.</h2>
+
         <p className="section-subtitle">
           Hands-on experience turning data, machine learning and AI concepts
           into practical applications.
@@ -577,11 +628,13 @@ function Experience() {
 
       <div className="experience-grid">
 
-        {/* EXPERIENCE CARD */}
         <div className="experience-card reveal">
           <div className="experience-top">
             <div>
-              <p className="experience-label">AI/ML INTERN</p>
+              <p className="experience-label">
+                AI ENGINEER INTERN
+              </p>
+
               <h3>Datavalley.ai</h3>
             </div>
 
@@ -591,22 +644,22 @@ function Experience() {
           </div>
 
           <p className="experience-description">
-            Developed and Deployed AI/ML and Generative AI workflows using Python,
+            Developed and deployed AI/ML and Generative AI workflows using Python,
             including data preprocessing, feature engineering, model development,
             and evaluation. Worked with LLM applications, prompt engineering,
-            RAG concepts, and AI-Assisted solutions using modern GenAI tools.
+            RAG concepts, and AI-assisted solutions using modern GenAI tools.
           </p>
 
           <div className="experience-skills">
             <span>Python</span>
+            <span>Generative AI</span>
             <span>Machine Learning</span>
+            <span>RAG</span>
+            <span>FastAPI</span>
             <span>Data Processing</span>
-            <span>Pandas</span>
-            <span>Scikit-learn</span>
           </div>
         </div>
 
-        {/* RESUME CARD */}
         <div className="resume-card reveal">
           <div>
             <p className="experience-label">RESUME</p>
@@ -625,7 +678,8 @@ function Experience() {
             rel="noopener noreferrer"
             className="resume-button"
           >
-            View Resume  <ExternalLink size={16} />
+            View Updated Resume
+            <ExternalLink size={16} />
           </a>
         </div>
 
@@ -694,7 +748,6 @@ function Certificates() {
     </section>
   );
 }
-
 function Contact() {
   return (
     <section id="contact" className="contact-section">
@@ -742,9 +795,9 @@ function Contact() {
   );
 }
 
-
 function AIWidget({ open, setOpen }) {
   const [message, setMessage] = useState("");
+
   const [messages, setMessages] = useState([
     {
       role: "assistant",
@@ -752,9 +805,10 @@ function AIWidget({ open, setOpen }) {
         "Hi! I'm Rishi AI. Ask me about my skills, projects, experience, certifications, or technical background.",
     },
   ]);
-  const [loading, setLoading] = useState(false);
 
+  const [loading, setLoading] = useState(false);
   const [isListening, setIsListening] = useState(false);
+
   const recognitionRef = useRef(null);
 
   const toggleVoiceInput = () => {
@@ -765,6 +819,7 @@ function AIWidget({ open, setOpen }) {
       alert(
         "Voice input is not supported in this browser. Please use Google Chrome or Microsoft Edge."
       );
+
       return;
     }
 
@@ -827,9 +882,11 @@ function AIWidget({ open, setOpen }) {
     try {
       const response = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
+
         headers: {
           "Content-Type": "application/json",
         },
+
         body: JSON.stringify({
           message: text,
         }),
@@ -845,6 +902,7 @@ function AIWidget({ open, setOpen }) {
         ...prev,
         {
           role: "assistant",
+
           content:
             data.response ||
             data.answer ||
@@ -859,6 +917,7 @@ function AIWidget({ open, setOpen }) {
         ...prev,
         {
           role: "assistant",
+
           content:
             "I'm having trouble connecting to the AI service right now. Please try again.",
         },
@@ -943,7 +1002,6 @@ function AIWidget({ open, setOpen }) {
           rows="1"
         />
 
-        {/* Voice Input */}
         <button
           type="button"
           className={`ai-voice-button ${
@@ -965,7 +1023,6 @@ function AIWidget({ open, setOpen }) {
           <Mic size={18} />
         </button>
 
-        {/* Send */}
         <button
           type="button"
           onClick={sendMessage}
@@ -980,11 +1037,9 @@ function AIWidget({ open, setOpen }) {
   );
 }
 
-
 function Footer() {
   return (
     <footer className="site-footer">
-
       <div className="footer-left">
         <div className="footer-brand">
           <span className="footer-logo">R</span>
@@ -998,7 +1053,6 @@ function Footer() {
       </div>
 
       <div className="footer-right">
-
         <div className="footer-links">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
@@ -1010,9 +1064,7 @@ function Footer() {
         <p className="copyright">
           © 2026 Gattu Rishi Priyesh. All rights reserved.
         </p>
-
       </div>
-
     </footer>
   );
 }

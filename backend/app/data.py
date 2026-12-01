@@ -1,57 +1,159 @@
 PORTFOLIO = {
     "name": "Gattu Rishi Priyesh",
-    "headline": "AI/ML Engineer | Generative AI | RAG | Python",
+    "headline": "AI Engineer | Generative AI | RAG | AI Agents | Python",
     "location": "Hyderabad, India",
+
     "summary": (
-        "Gattu Rishi Priyesh is an aspiring AI/ML and Generative AI engineer focused on "
-        "Python, machine learning, deep learning, LLM applications, RAG systems, "
-        "FastAPI and practical AI products."
+        "Gattu Rishi Priyesh is an AI Engineer focused on Generative AI, "
+        "LLM applications, AI agents, Retrieval-Augmented Generation (RAG), "
+        "Python, FastAPI and practical AI product development. "
+        "He completed a B.Tech in Computer Science Engineering in 2025 "
+        "and has experience as a Generative AI Intern at DataValley."
     ),
+
     "skills": {
-        "Programming": ["Python", "SQL", "JavaScript", "HTML", "CSS"],
-        "Data": ["NumPy", "Pandas", "Matplotlib", "Power BI"],
-        "Machine Learning": ["Scikit-learn", "Regression", "Classification", "Random Forest", "Model Evaluation"],
-        "Deep Learning": ["TensorFlow", "PyTorch", "Neural Networks"],
-        "Generative AI": ["LLMs", "RAG", "LangChain", "LangGraph", "Prompt Engineering", "Embeddings"],
-        "Backend": ["FastAPI", "REST APIs", "PostgreSQL"],
-        "Vector/AI Infrastructure": ["FAISS", "ChromaDB", "Sentence Transformers"],
-        "Deployment/Tools": ["Docker", "Git", "GitHub", "Streamlit", "Jupyter", "VS Code"],
+        "Programming": [
+            "Python", "SQL", "JavaScript", "HTML", "CSS"
+        ],
+        "Data": [
+            "NumPy", "Pandas", "Matplotlib", "Power BI"
+        ],
+        "Machine Learning": [
+            "Scikit-learn", "Regression", "Classification",
+            "Random Forest", "Model Evaluation"
+        ],
+        "Deep Learning": [
+            "TensorFlow", "PyTorch", "Neural Networks", "CNN"
+        ],
+        "Generative AI": [
+            "LLMs", "RAG", "LangChain", "LangGraph",
+            "Prompt Engineering", "Embeddings", "AI Agents",
+            "Tool Calling", "Multimodal AI"
+        ],
+        "Backend": [
+            "FastAPI", "REST APIs", "PostgreSQL"
+        ],
+        "Vector and AI Infrastructure": [
+            "FAISS", "ChromaDB", "Sentence Transformers"
+        ],
+        "Deployment and Tools": [
+            "Docker", "Git", "GitHub", "Streamlit",
+            "Jupyter", "VS Code", "Render", "Vercel"
+        ],
+        "AI Models and Services": [
+            "Groq", "Google Gemini", "Llama Models",
+            "Whisper"
+        ]
     },
+
     "projects": [
+        {
+            "name": "Instagram AI Agent",
+            "type": "Agentic AI / Multimodal Generative AI",
+
+            "description": (
+                "An AI-powered Instagram messaging agent that automatically "
+                "handles incoming conversations and generates context-aware "
+                "responses. It integrates with the Instagram Graph API and "
+                "uses FastAPI webhooks to receive and process messages. "
+                "The agent can understand regular text messages, analyze "
+                "images and Instagram Reels, and maintain media context "
+                "for follow-up questions."
+            ),
+
+            "stack": [
+                "Python", "FastAPI", "Instagram Graph API",
+                "Groq", "Google Gemini", "Whisper",
+                "ChromaDB", "Sentence Transformers",
+                "Webhooks", "Multimodal AI"
+            ],
+
+            "highlights": [
+                "Instagram messaging integration using Meta APIs",
+                "Webhook-based message processing with FastAPI",
+                "AI-powered conversational responses",
+                "Image and Instagram Reel analysis",
+                "Speech transcription using Whisper",
+                "Multimodal AI processing using Gemini and Groq",
+                "Context-aware follow-up conversations",
+                "Knowledge retrieval using ChromaDB and Sentence Transformers",
+                "Fallback handling for AI model rate limits"
+            ]
+        },
+
         {
             "name": "AI Knowledge Assistant",
             "type": "Generative AI / RAG",
+
             "description": (
-                "A document-question answering platform that accepts documents, "
-                "processes and chunks content, creates embeddings, stores vector representations, "
-                "retrieves relevant context and generates answers with an LLM."
+                "A document-question answering platform that allows users "
+                "to upload documents and ask questions about their content. "
+                "It processes documents, splits them into chunks, generates "
+                "embeddings, stores vector representations, retrieves relevant "
+                "context and generates answers using an LLM."
             ),
-            "stack": ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "ChromaDB", "FAISS", "RAG", "Docker"],
-            "highlights": [
-                "REST API backend with FastAPI",
-                "Asynchronous document processing with Celery and Redis",
-                "Vector retrieval using ChromaDB/FAISS",
-                "LLM-based question answering",
+
+            "stack": [
+                "Python", "FastAPI", "Streamlit", "LangChain",
+                "PostgreSQL", "Redis", "Celery",
+                "ChromaDB", "FAISS", "Sentence Transformers",
+                "Docker"
             ],
+
+            "highlights": [
+                "Document ingestion and processing",
+                "Text chunking and embedding generation",
+                "Semantic search and vector retrieval",
+                "REST API backend using FastAPI",
+                "Asynchronous document processing using Celery and Redis",
+                "LLM-powered question answering",
+                "Docker-based application architecture"
+            ],
+
+            "demo": "https://ai-knowledge-assistant-5603.streamlit.app/"
         },
+
+        {
+            "name": "AI-Powered Portfolio Assistant",
+            "type": "Generative AI / Full Stack",
+
+            "description": (
+                "An interactive personal portfolio website with an AI "
+                "assistant that allows recruiters and visitors to ask "
+                "questions about Rishi's skills, projects, experience "
+                "and professional background."
+            ),
+
+            "stack": [
+                "React", "Vite", "Python", "FastAPI",
+                "Groq", "LLMs", "REST API", "Vercel"
+            ],
+
+            "highlights": [
+                "AI-powered portfolio chatbot",
+                "Structured portfolio knowledge context",
+                "Groq API integration",
+                "Separate frontend and backend architecture",
+                "Recruiter-focused responsive interface"
+            ]
+        },
+
         {
             "name": "Plant Disease Detection",
             "type": "Deep Learning / Computer Vision",
+
             "description": (
-                "A CNN-based deep learning project that detects and classifies "
-                "plant diseases from leaf images. The model uses image preprocessing, "
-                "data augmentation, CNN training, validation, and performance evaluation "
-                "to identify different plant disease categories."
+                "A CNN-based deep learning project that detects and "
+                "classifies plant diseases from leaf images. The model "
+                "uses image preprocessing, data augmentation, CNN training, "
+                "validation and performance evaluation."
             ),
+
             "stack": [
-                "Python",
-                "TensorFlow",
-                "Keras",
-                "CNN",
-                "NumPy",
-                "Matplotlib",
-                "Jupyter Notebook"
+                "Python", "TensorFlow", "Keras", "CNN",
+                "NumPy", "Matplotlib", "Jupyter Notebook"
             ],
+
             "highlights": [
                 "CNN-based image classification",
                 "Plant leaf image preprocessing and augmentation",
@@ -60,111 +162,90 @@ PORTFOLIO = {
                 "Performance evaluation"
             ]
         },
-        {
-            "name": "AI-Powered Portfolio Assistant",
-            "type": "Generative AI / Full Stack",
-            "description": (
-                "An interactive personal portfolio where recruiters can ask an AI assistant "
-                "questions about skills, projects, experience and background."
-            ),
-            "stack": ["React", "Vite", "FastAPI", "Groq", "Llama 3", "REST API", "Vercel"],
-            "highlights": [
-                "Grounded responses using structured portfolio context",
-                "Separate frontend and backend architecture",
-                "Responsive recruiter-focused interface",
-                "Production-ready API integration",
-            ],
-        },
+
         {
             "name": "Wine Quality Prediction",
             "type": "Machine Learning",
+
             "description": (
-                "A supervised machine learning project for predicting wine quality from "
-                "chemical properties using preprocessing, model training and evaluation."
+                "A supervised machine learning project that predicts "
+                "wine quality using chemical properties. It involves "
+                "data preprocessing, exploratory analysis, model training "
+                "and evaluation."
             ),
-            "stack": ["Python", "Pandas", "Scikit-learn", "Matplotlib", "Streamlit"],
+
+            "stack": [
+                "Python", "Pandas", "Scikit-learn",
+                "Matplotlib", "Streamlit"
+            ],
+
             "highlights": [
                 "Data preprocessing and exploratory analysis",
-                "Classification/regression experimentation",
-                "Model evaluation and interactive Streamlit interface",
-            ],
-        },
-        {
-            "name": "Crime Analysis Dashboard",
-            "type": "Data Analytics",
-            "description": (
-                "An analytics project focused on exploring crime patterns and presenting "
-                "useful trends through data visualization."
-            ),
-            "stack": ["Python", "Pandas", "Matplotlib", "Power BI"],
-            "highlights": [
-                "Data cleaning and exploratory analysis",
-                "Trend and category analysis",
-                "Interactive dashboard-oriented reporting",
-            ],
-        },
-    ],
-    "experience": [
-        {
-            "company": "Datavalley.ai",
-            "role": "AI/ML Intern",
-            "description": (
-                "Worked on practical AI/ML tasks involving Python, data processing and machine-learning workflows."
-            ),
+                "Machine learning model experimentation",
+                "Model evaluation",
+                "Interactive Streamlit interface"
+            ]
         }
     ],
-        "certificates": [
+
+    "experience": [
+        {
+            "company": "DataValley",
+            "role": "Generative AI Intern",
+            "description": (
+                "Worked on Generative AI applications using Python and "
+                "LLM technologies. Gained practical experience with "
+                "RAG pipelines, AI agents, prompt engineering, "
+                "FastAPI and vector databases."
+            )
+        }
+    ],
+
+    "certificates": [
         {
             "number": "01",
             "title": "AI Engineer Professional Training Programme",
-            "issuer": "Datavalley",
+            "issuer": "DataValley",
             "description": (
-                "Professional training covering Generative AI, machine learning, "
-                "RAG systems, LLM applications and AI engineering workflows."
+                "Professional training covering Generative AI, machine "
+                "learning, RAG systems, LLM applications and AI engineering."
             ),
-            "date": "Nov 2025 – Present",
+            "date": "Nov 2025 – Present"
         },
         {
             "number": "02",
             "title": "Python Programming Lesson Plan",
-            "issuer": "CodeTantra",
-            "description": (
-                "Certificate of completion for the Python Programming Lesson Plan."
-            ),
+            "issuer": "CodeTantra"
         },
         {
             "number": "03",
             "title": "Data Structures Using Python Programming",
-            "issuer": "CodeTantra",
-            "description": (
-                "Certificate of completion for Data Structures using Python Programming."
-            ),
+            "issuer": "CodeTantra"
         },
         {
             "number": "04",
             "title": "Python Programming Certification Test Series",
-            "issuer": "Sanfoundry",
-            "description": (
-                "Python Programming Certification Test Series certification."
-            ),
+            "issuer": "Sanfoundry"
         },
         {
             "number": "05",
             "title": "Cloud Computing Certification Test Series",
-            "issuer": "Sanfoundry",
-            "description": (
-                "Cloud Computing Certification Test Series certification."
-            ),
-        },
+            "issuer": "Sanfoundry"
+        }
     ],
-"education": "Bachelor of Technology (B.Tech) in Computer Science Engineering",
+
+    "education": {
+        "degree": "Bachelor of Technology (B.Tech)",
+        "specialization": "Computer Science Engineering",
+        "graduation_year": "2025"
+    },
+
     "contact": {
         "email": "rishipriyesh5603@gmail.com",
         "linkedin": "https://www.linkedin.com/in/rishi-priyesh-b37183320",
-        "github": "https://github.com/rishipriyesh5603-oss",
-    },
+        "github": "https://github.com/rishipriyesh5603-oss"
+    }
 }
-
 
 
 def portfolio_context() -> str:
